@@ -73,7 +73,7 @@ public class ChatController {
         }
 
     }
-    // Handle messages received from the server
+    // Handle the recieved message in proper way to avoid errors
     private void handleReceivedMessage(String message) {
 
         Platform.runLater(() -> {
@@ -120,6 +120,7 @@ public class ChatController {
         this.username = userName;
     }
 
+    //get user typed messages
     public void SendTextMessage(ActionEvent actionEvent) {
         String message = messageField.getText();
         if (!message.isEmpty()) {
@@ -148,6 +149,8 @@ public class ChatController {
             }
         });
     }
+
+    //close the all connection
     public void shutdown() {
         try {
             if (socket != null && !socket.isClosed()) {
@@ -161,6 +164,7 @@ public class ChatController {
         }
     }
 
+    //separate error handling method
     private void showError(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(title);

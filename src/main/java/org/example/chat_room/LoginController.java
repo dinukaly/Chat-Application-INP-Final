@@ -26,8 +26,8 @@ public class LoginController {
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("chat-view.fxml"));
             Parent parent = fxmlLoader.load();
 
-            //set the username
-            ChatController chatController = new ChatController();
+            // Get the controller from FXML loader
+            ChatController chatController = fxmlLoader.getController();
             chatController.setUserName(userName);
 
             Stage stage = new Stage();

@@ -13,6 +13,7 @@ public class Server {
         try(ServerSocket serverSocket = new ServerSocket(5000)){
             System.out.println("Server Started on port 5000");
 
+            //accepting new client sockets and add them to the Set
             while (true){
                 Socket socket = serverSocket.accept();
                 System.out.println("New Client Connected!!");

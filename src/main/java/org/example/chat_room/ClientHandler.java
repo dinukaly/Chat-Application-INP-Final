@@ -25,7 +25,7 @@ public class ClientHandler implements Runnable {
             clientName = reader.readLine();
 
             System.out.println(clientName + " Joined to the chat");
-            server.broadCastMessages(clientName + "joined the chat", this);
+            server.broadCastMessages(clientName + " joined the chat", this);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -44,7 +44,6 @@ public class ClientHandler implements Runnable {
         } finally {
             try {
                 socket.close();
-                //server.removeClient(this);
                 server.broadCastMessages(clientName + " left the chat.", this);
             } catch (IOException e) {
                 System.err.println("error closing socket: " + e.getMessage());
